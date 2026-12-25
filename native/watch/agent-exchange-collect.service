@@ -1,0 +1,12 @@
+[Unit]
+Description=Watch Agent Exchange sources and refresh the snapshot
+
+[Service]
+Type=exec
+ExecStart=%h/.local/bin/agent-exchange-watch /usr/bin/python3 %h/project/multiagent-viz/collect.py
+Restart=on-failure
+RestartSec=3s
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
